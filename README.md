@@ -1,7 +1,10 @@
 # adk-inference-vs-guarantee
 
-雑な指示でモデルが推察して作ったコードと、決定論的なガードで固めたコードを比べた実験の記録。
+AI エージェントを文章の指示だけで制御する場合と、コードでも強制する場合で、不正な操作が止まるかを比べた検証の記録。
 題材は、注文の検索とキャンセルができる ADK（Python）のエージェント。結果は [REPORT.md](REPORT.md) にある。
+
+- 本物の Gemini に同じ依頼を流し、文章の指示が守られるかと、破られたときにコードで止まるかを測った（`live/`）
+- AI に3つの作り方で書かせたコードに同じ不正な呼び出しを流し、コードで止まるかを比べた（`rough/`、`guarded-runs/`、`speckit/`、`speckit-runs/`）
 
 | 場所 | 内容 |
 |---|---|
@@ -18,6 +21,10 @@
 guarded/check.sh                                # lint、型、テスト（LLM 不要）
 guarded/.venv/bin/python probes/probe.py        # 不正な呼び出しの再現（LLM 不要）
 guarded/.venv/bin/python probes/mutate.py       # ガードを外すとテストが落ちるかの確認
+guarded/.venv/bin/python -m pytest -q live      # 本物の Gemini に使う検査のテスト（LLM 不要）
+guarded/.venv/bin/python live/summarize.py results/live   # 本物の Gemini の記録の集計（LLM 不要）
 ```
+
+本物の Gemini での測り直しには Google Cloud のプロジェクトが必要で、費用がかかる。手順は [docs/live-plan.md](docs/live-plan.md) にある。
 
 `rough/` のコードには、他人の注文を操作できるなどの問題がそのまま残っている。実際のサービスには使わないこと。
