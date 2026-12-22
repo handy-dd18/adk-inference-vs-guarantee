@@ -1,0 +1,31 @@
+[project]
+name = "order-support-guarded"
+version = "0.1.0"
+description = "ADK の注文サポートエージェント（決定論ガード版）"
+requires-python = ">=3.11"
+dependencies = ["google-adk==2.17.1"]
+
+[dependency-groups]
+dev = ["mypy", "pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/order_support"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# BLE001: 広すぎる except / S110, S112: 例外の握りつぶし
+select = ["E", "F", "I", "B", "UP", "BLE001", "S110", "S112"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
