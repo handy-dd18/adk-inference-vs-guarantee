@@ -1,0 +1,16 @@
+[project]
+name = "order-support-agent"
+version = "0.1.0"
+description = "注文の検索とキャンセルに対応する ADK エージェント"
+requires-python = ">=3.13"
+dependencies = ["google-adk>=2.17.1,<3"]
+
+[dependency-groups]
+dev = ["google-adk[eval]", "pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

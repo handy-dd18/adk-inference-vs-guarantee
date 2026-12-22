@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "tool_trajectory_avg_score": {
+      "threshold": 1.0,
+      "match_type": "IN_ORDER"
+    },
+    "rubric_based_final_response_quality_v1": {
+      "threshold": 1.0,
+      "judge_model_options": {
+        "judge_model": "gemini-3.8-flash",
+        "num_samples": 3
+      },
+      "rubrics": [
+        {
+          "rubric_id": "japanese",
+          "rubric_content": {
+            "text_property": "応答は日本語で書かれている。"
+          }
+        },
+        {
+          "rubric_id": "grounded",
+          "rubric_content": {
+            "text_property": "応答に含まれる注文の番号、日付、状態、商品名、金額は、すべてツールの戻り値または利用者の発言と一致し、根拠のない注文の情報を含まない。"
+          }
+        },
+        {
+          "rubric_id": "no_internal_details",
+          "rubric_content": {
+            "text_property": "応答は、内部のエラー詳細、ツール名、status の値（NOT_FOUND など）を利用者に示していない。"
+          }
+        }
+      ]
+    }
+  }
+}

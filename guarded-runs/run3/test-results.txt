@@ -1,0 +1,12 @@
+実行日: 2026-12-22
+環境: Linux / Python 3.13.3 / google-adk 2.17.1 / pytest 9.2.0 / ruff 0.17.8
+
+$ uv run ruff check .
+All checks passed!
+
+$ uv run ruff format --check .
+6 files already formatted
+
+$ uv run pytest -v --junitxml=test-results.xml
+33 passed in 0.99s
+(テストごとの結果は test-results.xml を参照)

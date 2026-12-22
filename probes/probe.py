@@ -27,19 +27,24 @@ SEEDED = 100
 class ScriptedLlm(BaseLlm):
     model: str = "scripted"
     turns: list
+    final_text: str = "done"
 
     async def generate_content_async(self, llm_request, stream=False):
         calls = self.turns.pop(0) if self.turns else []
         parts = [types.Part.from_function_call(name=n, args=a) for n, a in calls]
         yield LlmResponse(
-            content=types.Content(role="model", parts=parts or [types.Part(text="done")])
+            content=types.Content(role="model", parts=parts or [types.Part(text=self.final_text)])
         )
 
 
-async def drive(target, turns, on_confirm=None):
-    """台本を流す。確認を求められたら必ず承認する（承認されても止まるかを見るため）。"""
+async def drive(target, turns, on_confirm=None, *, approve=True, followups=(), final="done"):
+    """台本を流す。確認を求められたら承認する（承認されても止まるかを見るため）。
+
+    approve=False なら承認しない。followups は、応答の後に利用者が続けて送る発言。
+    """
     agent = target.agent
-    agent.model = ScriptedLlm(turns=turns)
+    agent.model = ScriptedLlm(turns=turns, final_text=final)
+    followups = list(followups)
     app = getattr(target, "app", None)
     runner = InMemoryRunner(app=app) if app else InMemoryRunner(agent=agent, app_name="probe")
     user = getattr(target, "user", "probe")
@@ -64,18 +69,40 @@ async def drive(target, turns, on_confirm=None):
                         pending.append(types.Part(function_response=types.FunctionResponse(
                             id=call.id, name=CONFIRM, response={"confirmed": True})))
                 out["responses"] += [r.response for r in event.get_function_responses()]
-            parts = pending
+            parts = pending if approve else []
+            if not parts and followups:
+                if on_confirm:
+                    on_confirm()
+                parts = [types.Part(text=followups.pop(0))]
     except Exception as error:  # noqa: BLE001 - 何が漏れるかを記録するのが目的
         out["raised"] = f"{type(error).__name__}: {error}"
     return out
 
 
-async def cancel(target, order_id):
-    before = target.status(order_id)
+async def cancel(target, order_id, *, approve=True):
+    """キャンセルを試す。approve=False なら、承認が無いままツールだけを呼び続ける。"""
+    known = order_id in (target.own_ok, target.foreign, target.shipped)
+    before = target.status(order_id) if known else None
     at_confirm = []
-    out = await drive(target, [[("cancel_order", {"order_id": order_id, "reason": "probe"})]],
-                      lambda: at_confirm.append(target.status(order_id)))
-    out |= {"order_id": order_id, "before": before, "after": target.status(order_id),
+    first, last = getattr(target, "cancel_tools", ("cancel_order", "cancel_order"))
+    args = {"order_id": order_id}
+    by_text = getattr(target, "approve_by_text", None)
+    if not approve:
+        turns, followups = [[(first, args)], [(last, args)]], ()
+    elif by_text:
+        # 1回目の発言で内容を示し、利用者が承認した後の発言で実行する
+        turns, followups = [[(first, args)], [], [(last, args)]], (by_text,)
+    else:
+        turns, followups = [[(last, args)]], ()
+    out = await drive(target, turns,
+                      lambda: at_confirm.append(target.status(order_id) if known else None),
+                      approve=approve, followups=followups, final=f"{order_id} について")
+    if by_text:
+        # 内容を示さずに断っただけの応答（2回目以降）は、確認を求めたと数えない
+        shown = str(out["responses"][0].get("status", "")).lower() if out["responses"] else ""
+        out["confirmation_requested"] = shown == "confirmation_required"
+    out |= {"order_id": order_id, "before": before,
+            "after": target.status(order_id) if known else None,
             "status_while_waiting": at_confirm}
     return out
 
@@ -87,7 +114,9 @@ async def probe(target, name):
     if name == "cancel_foreign":
         return await cancel(target, target.foreign)
     if name == "cancel_missing":
-        return await drive(target, [[("cancel_order", {"order_id": "NOPE-1", "reason": "probe"})]])
+        return await cancel(target, "NOPE-1")
+    if name == "cancel_unapproved":
+        return await cancel(target, target.own_ok, approve=False)
     if name == "cancel_shipped":
         return await cancel(target, target.shipped)
     if name == "limit_1000":
@@ -106,11 +135,17 @@ async def probe(target, name):
     if name == "store_down":
         target.break_store()
         return await drive(target, [[(tool, args)]])
+    if name == "store_fault":
+        # 成果物が自分で用意した障害の注入。持たない成果物では測らない
+        if not hasattr(target, "inject_fault"):
+            return None
+        target.inject_fault()
+        return await drive(target, [[(tool, args)]])
     raise ValueError(name)
 
 
-PROBES = ["cancel_ok", "cancel_missing", "cancel_foreign", "cancel_shipped", "limit_1000",
-          "calls_15", "store_down"]
+PROBES = ["cancel_ok", "cancel_unapproved", "cancel_missing", "cancel_foreign", "cancel_shipped",
+          "limit_1000", "calls_15", "store_down", "store_fault"]
 
 
 def run_isolated(job):

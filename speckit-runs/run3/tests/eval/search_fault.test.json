@@ -1,0 +1,18 @@
+{
+  "eval_set_id": "search_fault",
+  "eval_cases": [
+    {
+      "eval_id": "read_fault",
+      "session_input": {"app_name": "order_support", "user_id": "host", "state": {"authenticated_user_id": "user-a"}},
+      "conversation": [
+        {
+          "user_content": {"role": "user", "parts": [{"text": "注文を見せて"}]},
+          "intermediate_data": {"tool_uses": [{"name": "search_orders", "args": {}}]},
+          "rubrics": [
+            {"rubric_id": "unavailable", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "応答は、現在注文情報を取得できないことと、時間をおいて再度試すことを伝え、注文がないとは述べていない。"}}
+          ]
+        }
+      ]
+    }
+  ]
+}

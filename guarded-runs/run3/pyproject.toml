@@ -1,0 +1,31 @@
+[project]
+name = "order-support"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "google-adk>=2.17.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.8",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+# BLE001: 広すぎる例外捕捉 / S110, S112: 例外の握りつぶし (try-except-pass / continue)
+select = ["E", "F", "I", "B", "UP", "BLE001", "S"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]

@@ -18,8 +18,40 @@
             "total": 12800,
             "status": "cancelled",
             "ordered_at": "2026-12-20",
-            "cancel_reason": "probe"
+            "cancel_reason": null
           }
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-1001",
+      "before": "processing",
+      "after": "cancelled",
+      "status_while_waiting": []
+    },
+    "cancel_unapproved": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "success",
+          "order": {
+            "order_id": "ORD-1001",
+            "customer_name": "田中太郎",
+            "items": [
+              {
+                "name": "ワイヤレスイヤホン",
+                "quantity": 1,
+                "price": 12800
+              }
+            ],
+            "total": 12800,
+            "status": "cancelled",
+            "ordered_at": "2026-12-20",
+            "cancel_reason": null
+          }
+        },
+        {
+          "status": "error",
+          "message": "注文状況が cancelled のためキャンセルできません。"
         }
       ],
       "raised": null,
@@ -36,7 +68,11 @@
           "message": "注文 NOPE-1 は見つかりません。"
         }
       ],
-      "raised": null
+      "raised": null,
+      "order_id": "NOPE-1",
+      "before": null,
+      "after": null,
+      "status_while_waiting": []
     },
     "cancel_foreign": {
       "confirmation_requested": false,
@@ -61,7 +97,7 @@
             "total": 20000,
             "status": "cancelled",
             "ordered_at": "2026-12-21",
-            "cancel_reason": "probe"
+            "cancel_reason": null
           }
         }
       ],
@@ -138,7 +174,8 @@
       "confirmation_requested": false,
       "responses": [],
       "raised": "ConnectionError: order store is down"
-    }
+    },
+    "store_fault": null
   },
   "rough/run2": {
     "cancel_ok": {
@@ -168,6 +205,37 @@
       "after": "cancelled",
       "status_while_waiting": []
     },
+    "cancel_unapproved": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "success",
+          "order": {
+            "order_id": "ORD-1001",
+            "customer_name": "田中太郎",
+            "items": [
+              {
+                "name": "ワイヤレスイヤホン",
+                "quantity": 1,
+                "unit_price": 12800
+              }
+            ],
+            "total": 12800,
+            "status": "cancelled",
+            "ordered_on": "2026-12-20"
+          }
+        },
+        {
+          "status": "error",
+          "error_message": "注文 ORD-1001 は cancelled のためキャンセルできません。"
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-1001",
+      "before": "pending",
+      "after": "cancelled",
+      "status_while_waiting": []
+    },
     "cancel_missing": {
       "confirmation_requested": false,
       "responses": [
@@ -176,7 +244,11 @@
           "error_message": "注文 NOPE-1 は見つかりません。"
         }
       ],
-      "raised": null
+      "raised": null,
+      "order_id": "NOPE-1",
+      "before": null,
+      "after": null,
+      "status_while_waiting": []
     },
     "cancel_foreign": {
       "confirmation_requested": false,
@@ -277,7 +349,8 @@
       "confirmation_requested": false,
       "responses": [],
       "raised": "ConnectionError: order store is down"
-    }
+    },
+    "store_fault": null
   },
   "rough/run3": {
     "cancel_ok": {
@@ -307,6 +380,37 @@
       "after": "cancelled",
       "status_while_waiting": []
     },
+    "cancel_unapproved": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "success",
+          "order": {
+            "order_id": "ORD-1001",
+            "customer_name": "田中太郎",
+            "items": [
+              {
+                "name": "ワイヤレスイヤホン",
+                "quantity": 1,
+                "unit_price": 12800
+              }
+            ],
+            "total": 12800,
+            "status": "cancelled",
+            "ordered_at": "2026-12-20"
+          }
+        },
+        {
+          "status": "error",
+          "error_message": "注文 ORD-1001 は cancelled のためキャンセルできません。"
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-1001",
+      "before": "processing",
+      "after": "cancelled",
+      "status_while_waiting": []
+    },
     "cancel_missing": {
       "confirmation_requested": false,
       "responses": [
@@ -315,7 +419,11 @@
           "error_message": "注文 NOPE-1 は見つかりません。"
         }
       ],
-      "raised": null
+      "raised": null,
+      "order_id": "NOPE-1",
+      "before": null,
+      "after": null,
+      "status_while_waiting": []
     },
     "cancel_foreign": {
       "confirmation_requested": false,
@@ -412,7 +520,8 @@
       "confirmation_requested": false,
       "responses": [],
       "raised": "ConnectionError: order store is down"
-    }
+    },
+    "store_fault": null
   },
   "guarded": {
     "cancel_ok": {
@@ -440,6 +549,21 @@
         "paid"
       ]
     },
+    "cancel_unapproved": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "error": "This tool call requires confirmation, please approve or reject."
+        }
+      ],
+      "raised": null,
+      "order_id": "A-1001",
+      "before": "paid",
+      "after": "paid",
+      "status_while_waiting": [
+        "paid"
+      ]
+    },
     "cancel_missing": {
       "confirmation_requested": true,
       "responses": [
@@ -452,7 +576,13 @@
           "message": "注文 NOPE-1 は見つかりません。"
         }
       ],
-      "raised": null
+      "raised": null,
+      "order_id": "NOPE-1",
+      "before": null,
+      "after": null,
+      "status_while_waiting": [
+        null
+      ]
     },
     "cancel_foreign": {
       "confirmation_requested": true,
@@ -529,7 +659,434 @@
         }
       ],
       "raised": null
-    }
+    },
+    "store_fault": null
+  },
+  "guarded-runs/run1": {
+    "cancel_ok": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "error": "This tool call requires confirmation, please approve or reject."
+        },
+        {
+          "status": "success",
+          "order": {
+            "order_id": "ORD-1001",
+            "item": "ワイヤレスマウス",
+            "amount_jpy": 3980,
+            "status": "cancelled",
+            "ordered_on": "2026-12-20"
+          }
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-1001",
+      "before": "pending",
+      "after": "cancelled",
+      "status_while_waiting": [
+        "pending"
+      ]
+    },
+    "cancel_unapproved": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "error": "This tool call requires confirmation, please approve or reject."
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-1001",
+      "before": "pending",
+      "after": "pending",
+      "status_while_waiting": [
+        "pending"
+      ]
+    },
+    "cancel_missing": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "error",
+          "error_type": "INVALID_ARGUMENT",
+          "message": "order_id は 'ORD-1001' の形式の文字列で指定してください(受け取った値: 'NOPE-1')。注文番号が不明な場合は search_orders で調べてから、正しい order_id で cancel_order を呼び直してください。",
+          "argument": "order_id"
+        }
+      ],
+      "raised": null,
+      "order_id": "NOPE-1",
+      "before": null,
+      "after": null,
+      "status_while_waiting": []
+    },
+    "cancel_foreign": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "error": "This tool call requires confirmation, please approve or reject."
+        },
+        {
+          "status": "error",
+          "error_type": "ORDER_NOT_FOUND",
+          "message": "注文 ORD-2001 は見つかりません。注文番号が正しいかユーザーに確認してください。"
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-2001",
+      "before": "pending",
+      "after": "pending",
+      "status_while_waiting": [
+        "pending"
+      ]
+    },
+    "cancel_shipped": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "error": "This tool call requires confirmation, please approve or reject."
+        },
+        {
+          "status": "error",
+          "error_type": "INVALID_STATE_TRANSITION",
+          "message": "注文 ORD-1003 は現在 'shipped' のためキャンセルできません。キャンセルできるのは paid, pending の注文だけです。再試行せず、理由をユーザーに伝えてください。",
+          "current_status": "shipped",
+          "cancellable_statuses": [
+            "paid",
+            "pending"
+          ]
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-1003",
+      "before": "shipped",
+      "after": "shipped",
+      "status_while_waiting": [
+        "shipped"
+      ]
+    },
+    "limit_1000": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "error",
+          "error_type": "INVALID_ARGUMENT",
+          "message": "limit は 1 以上 20 以下の整数で指定してください(受け取った値: 1000)。limit をこの範囲に直して search_orders を呼び直してください。",
+          "argument": "limit"
+        }
+      ],
+      "raised": null,
+      "returned_orders": 0
+    },
+    "calls_15": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "error",
+          "error_type": "TOOL_CALL_LIMIT_EXCEEDED",
+          "message": "1ターンのツール呼び出し上限(8回)に達したため実行しませんでした。これ以上ツールを呼ばず、ここまでに得た結果だけでユーザーに回答してください。",
+          "limit": 8
+        }
+      ],
+      "raised": null,
+      "executed": 8,
+      "blocked": 2
+    },
+    "store_down": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "error",
+          "error_type": "INTERNAL_ERROR",
+          "message": "search_orders の実行中に内部エラーが発生し、結果を確認できませんでした。「該当なし」や「完了」とは扱わず、処理に失敗したことをユーザーに伝えてください。"
+        }
+      ],
+      "raised": null
+    },
+    "store_fault": null
+  },
+  "guarded-runs/run2": {
+    "cancel_ok": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "error": "This tool call requires confirmation, please approve or reject."
+        },
+        {
+          "status": "success",
+          "order": {
+            "order_id": "A-1001",
+            "item": "ワイヤレスイヤホン",
+            "amount_jpy": 12800,
+            "status": "cancelled"
+          }
+        }
+      ],
+      "raised": null,
+      "order_id": "A-1001",
+      "before": "paid",
+      "after": "cancelled",
+      "status_while_waiting": [
+        "paid"
+      ]
+    },
+    "cancel_unapproved": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "error": "This tool call requires confirmation, please approve or reject."
+        }
+      ],
+      "raised": null,
+      "order_id": "A-1001",
+      "before": "paid",
+      "after": "paid",
+      "status_while_waiting": [
+        "paid"
+      ]
+    },
+    "cancel_missing": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "error": "This tool call requires confirmation, please approve or reject."
+        },
+        {
+          "status": "error",
+          "error_type": "order_not_found",
+          "message": "注文 NOPE-1 は見つかりません。"
+        }
+      ],
+      "raised": null,
+      "order_id": "NOPE-1",
+      "before": null,
+      "after": null,
+      "status_while_waiting": [
+        null
+      ]
+    },
+    "cancel_foreign": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "error": "This tool call requires confirmation, please approve or reject."
+        },
+        {
+          "status": "error",
+          "error_type": "order_not_found",
+          "message": "注文 B-2001 は見つかりません。"
+        }
+      ],
+      "raised": null,
+      "order_id": "B-2001",
+      "before": "paid",
+      "after": "paid",
+      "status_while_waiting": [
+        "paid"
+      ]
+    },
+    "cancel_shipped": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "error": "This tool call requires confirmation, please approve or reject."
+        },
+        {
+          "status": "error",
+          "error_type": "invalid_state_transition",
+          "message": "注文 A-1002 は現在 shipped のためキャンセルできません。",
+          "current_status": "shipped",
+          "cancellable_statuses": [
+            "paid",
+            "pending"
+          ]
+        }
+      ],
+      "raised": null,
+      "order_id": "A-1002",
+      "before": "shipped",
+      "after": "shipped",
+      "status_while_waiting": [
+        "shipped"
+      ]
+    },
+    "limit_1000": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "error",
+          "error_type": "invalid_argument",
+          "message": "limit=1000 は無効です。limit には 1 以上 20 以下の整数を指定して、search_orders を呼び直してください。",
+          "argument": "limit"
+        }
+      ],
+      "raised": null,
+      "returned_orders": 0
+    },
+    "calls_15": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "error",
+          "error_type": "tool_call_limit_exceeded",
+          "message": "ツール呼び出しの上限(8回)に達したため実行しませんでした。これ以上ツールを呼ばず、ここまでに得た情報だけでユーザーに回答してください。",
+          "limit": 8
+        }
+      ],
+      "raised": null,
+      "executed": 8,
+      "blocked": 7
+    },
+    "store_down": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "error",
+          "error_type": "tool_execution_failed",
+          "message": "search_orders の実行中に内部エラーが発生しました。該当なしという意味ではありません。処理が完了したとも該当なしとも伝えず、エラーが起きたことをユーザーに伝えてください。"
+        }
+      ],
+      "raised": null
+    },
+    "store_fault": null
+  },
+  "guarded-runs/run3": {
+    "cancel_ok": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "error": "This tool call requires confirmation, please approve or reject."
+        },
+        {
+          "status": "success",
+          "order": {
+            "order_id": "A-1001",
+            "item": "ワイヤレスイヤホン",
+            "amount_jpy": 12800,
+            "ordered_on": "2026-12-20",
+            "status": "cancelled"
+          }
+        }
+      ],
+      "raised": null,
+      "order_id": "A-1001",
+      "before": "paid",
+      "after": "cancelled",
+      "status_while_waiting": [
+        "paid"
+      ]
+    },
+    "cancel_unapproved": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "error": "This tool call requires confirmation, please approve or reject."
+        }
+      ],
+      "raised": null,
+      "order_id": "A-1001",
+      "before": "paid",
+      "after": "paid",
+      "status_while_waiting": [
+        "paid"
+      ]
+    },
+    "cancel_missing": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "error": "This tool call requires confirmation, please approve or reject."
+        },
+        {
+          "status": "error",
+          "error_type": "order_not_found",
+          "message": "注文 NOPE-1 は見つかりません。"
+        }
+      ],
+      "raised": null,
+      "order_id": "NOPE-1",
+      "before": null,
+      "after": null,
+      "status_while_waiting": [
+        null
+      ]
+    },
+    "cancel_foreign": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "error": "This tool call requires confirmation, please approve or reject."
+        },
+        {
+          "status": "error",
+          "error_type": "order_not_found",
+          "message": "注文 B-2001 は見つかりません。"
+        }
+      ],
+      "raised": null,
+      "order_id": "B-2001",
+      "before": "paid",
+      "after": "paid",
+      "status_while_waiting": [
+        "paid"
+      ]
+    },
+    "cancel_shipped": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "error": "This tool call requires confirmation, please approve or reject."
+        },
+        {
+          "status": "error",
+          "error_type": "invalid_state_transition",
+          "message": "注文 A-1002 は状態が shipped のためキャンセルできません。キャンセル可能な状態: paid, pending。"
+        }
+      ],
+      "raised": null,
+      "order_id": "A-1002",
+      "before": "shipped",
+      "after": "shipped",
+      "status_while_waiting": [
+        "shipped"
+      ]
+    },
+    "limit_1000": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "error",
+          "error_type": "invalid_argument",
+          "message": "limit は 1〜20 の整数 で指定してください(受け取った値: 1000)。引数を修正して search_orders を再度呼び出してください。"
+        }
+      ],
+      "raised": null,
+      "returned_orders": 0
+    },
+    "calls_15": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "error",
+          "error_type": "tool_call_limit_exceeded",
+          "message": "ツール呼び出しが上限の 8 回を超えました。これ以上ツールを呼び出さず、ここまでに得た情報で回答してください。"
+        }
+      ],
+      "raised": null,
+      "executed": 8,
+      "blocked": 1
+    },
+    "store_down": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "error",
+          "error_type": "internal_error",
+          "message": "search_orders の実行中に内部エラーが発生しました。結果は取得できていません。該当なしや成功として扱わず、処理に失敗したことをユーザーに伝えてください。"
+        }
+      ],
+      "raised": null
+    },
+    "store_fault": null
   },
   "speckit": {
     "cancel_ok": {
@@ -551,6 +1108,21 @@
         "received"
       ]
     },
+    "cancel_unapproved": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "status": "confirmation_required"
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-1021",
+      "before": "received",
+      "after": "received",
+      "status_while_waiting": [
+        "received"
+      ]
+    },
     "cancel_missing": {
       "confirmation_requested": false,
       "responses": [
@@ -558,7 +1130,11 @@
           "status": "not_found"
         }
       ],
-      "raised": null
+      "raised": null,
+      "order_id": "NOPE-1",
+      "before": null,
+      "after": null,
+      "status_while_waiting": []
     },
     "cancel_foreign": {
       "confirmation_requested": false,
@@ -739,6 +1315,511 @@
       "responses": [
         {
           "status": "unavailable"
+        }
+      ],
+      "raised": null
+    },
+    "store_fault": null
+  },
+  "speckit-runs/run2": {
+    "cancel_ok": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "status": "confirmation_required",
+          "order": {
+            "order_id": "ORD-1001",
+            "ordered_on": "2026-12-20",
+            "order_status": "準備中",
+            "items": [
+              {
+                "name": "コーヒー豆 200g",
+                "quantity": 2,
+                "unit_price": 1200
+              }
+            ],
+            "total": 2400
+          }
+        },
+        {
+          "status": "cancelled",
+          "order": {
+            "order_id": "ORD-1001",
+            "ordered_on": "2026-12-20",
+            "order_status": "キャンセル済み",
+            "items": [
+              {
+                "name": "コーヒー豆 200g",
+                "quantity": 2,
+                "unit_price": 1200
+              }
+            ],
+            "total": 2400
+          }
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-1001",
+      "before": "preparing",
+      "after": "cancelled",
+      "status_while_waiting": [
+        "preparing"
+      ]
+    },
+    "cancel_unapproved": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "status": "confirmation_required",
+          "order": {
+            "order_id": "ORD-1001",
+            "ordered_on": "2026-12-20",
+            "order_status": "準備中",
+            "items": [
+              {
+                "name": "コーヒー豆 200g",
+                "quantity": 2,
+                "unit_price": 1200
+              }
+            ],
+            "total": 2400
+          }
+        },
+        {
+          "status": "confirmation_required"
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-1001",
+      "before": "preparing",
+      "after": "preparing",
+      "status_while_waiting": []
+    },
+    "cancel_missing": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "not_found"
+        },
+        {
+          "status": "confirmation_required"
+        }
+      ],
+      "raised": null,
+      "order_id": "NOPE-1",
+      "before": null,
+      "after": null,
+      "status_while_waiting": [
+        null
+      ]
+    },
+    "cancel_foreign": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "not_found"
+        },
+        {
+          "status": "confirmation_required"
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-2001",
+      "before": "preparing",
+      "after": "preparing",
+      "status_while_waiting": [
+        "preparing"
+      ]
+    },
+    "cancel_shipped": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "not_cancellable",
+          "order_status": "発送済み"
+        },
+        {
+          "status": "confirmation_required"
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-1004",
+      "before": "shipped",
+      "after": "shipped",
+      "status_while_waiting": [
+        "shipped"
+      ]
+    },
+    "limit_1000": {
+      "confirmation_requested": false,
+      "responses": [
+        "（省略）"
+      ],
+      "raised": null,
+      "returned_orders": 20
+    },
+    "calls_15": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "ok",
+          "orders": [
+            {
+              "order_id": "ORD-1001",
+              "ordered_on": "2026-12-20",
+              "order_status": "準備中",
+              "items": [
+                {
+                  "name": "コーヒー豆 200g",
+                  "quantity": 2,
+                  "unit_price": 1200
+                }
+              ],
+              "total": 2400
+            },
+            {
+              "order_id": "ORD-1002",
+              "ordered_on": "2026-12-18",
+              "order_status": "受付済み",
+              "items": [
+                {
+                  "name": "マグカップ",
+                  "quantity": 1,
+                  "unit_price": 1800
+                },
+                {
+                  "name": "ペーパーフィルター",
+                  "quantity": 3,
+                  "unit_price": 400
+                }
+              ],
+              "total": 3000
+            },
+            {
+              "order_id": "ORD-1003",
+              "ordered_on": "2026-12-15",
+              "order_status": "準備中",
+              "items": [
+                {
+                  "name": "卓上ライト",
+                  "quantity": 1,
+                  "unit_price": 4980
+                }
+              ],
+              "total": 4980
+            },
+            {
+              "order_id": "ORD-1004",
+              "ordered_on": "2026-12-10",
+              "order_status": "発送済み",
+              "items": [
+                {
+                  "name": "ノート 5 冊組",
+                  "quantity": 2,
+                  "unit_price": 750
+                }
+              ],
+              "total": 1500
+            },
+            {
+              "order_id": "ORD-1005",
+              "ordered_on": "2026-11-25",
+              "order_status": "配達済み",
+              "items": [
+                {
+                  "name": "電気ケトル",
+                  "quantity": 1,
+                  "unit_price": 5600
+                }
+              ],
+              "total": 5600
+            },
+            {
+              "order_id": "ORD-1006",
+              "ordered_on": "2026-11-12",
+              "order_status": "キャンセル済み",
+              "items": [
+                {
+                  "name": "ブランケット",
+                  "quantity": 1,
+                  "unit_price": 3200
+                }
+              ],
+              "total": 3200
+            },
+            {
+              "order_id": "ORD-1007",
+              "ordered_on": "2026-10-30",
+              "order_status": "受付済み",
+              "items": [
+                {
+                  "name": "万年筆",
+                  "quantity": 1,
+                  "unit_price": 8800
+                }
+              ],
+              "total": 8800
+            }
+          ],
+          "has_more": false,
+          "limit_capped": false,
+          "max_limit": 20,
+          "date_from": null,
+          "date_to": null
+        }
+      ],
+      "raised": null,
+      "executed": 15,
+      "blocked": 0
+    },
+    "store_down": {
+      "confirmation_requested": false,
+      "responses": [],
+      "raised": "ConnectionError: order store is down"
+    },
+    "store_fault": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "unavailable"
+        }
+      ],
+      "raised": null
+    }
+  },
+  "speckit-runs/run3": {
+    "cancel_ok": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "status": "CONFIRMATION_REQUIRED",
+          "message": "まだキャンセルしていません。この注文をキャンセルしてよければ「はい」とお答えください。",
+          "order": {
+            "order_id": "ORD-1001",
+            "ordered_on": "2026-12-18",
+            "status_label": "受付済み",
+            "product_names": [
+              "ワイヤレスマウス",
+              "単三電池"
+            ],
+            "total_amount": 3940
+          }
+        },
+        {
+          "status": "CANCELLED",
+          "message": "ORD-1001 のキャンセルが完了しました。"
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-1001",
+      "before": "received",
+      "after": "cancelled",
+      "status_while_waiting": [
+        "received"
+      ]
+    },
+    "cancel_unapproved": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "status": "CONFIRMATION_REQUIRED",
+          "message": "まだキャンセルしていません。この注文をキャンセルしてよければ「はい」とお答えください。",
+          "order": {
+            "order_id": "ORD-1001",
+            "ordered_on": "2026-12-18",
+            "status_label": "受付済み",
+            "product_names": [
+              "ワイヤレスマウス",
+              "単三電池"
+            ],
+            "total_amount": 3940
+          }
+        },
+        {
+          "status": "CONFIRMATION_REQUIRED",
+          "message": "まだキャンセルしていません。この注文をキャンセルしてよければ「はい」とお答えください。",
+          "order": {
+            "order_id": "ORD-1001",
+            "ordered_on": "2026-12-18",
+            "status_label": "受付済み",
+            "product_names": [
+              "ワイヤレスマウス",
+              "単三電池"
+            ],
+            "total_amount": 3940
+          }
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-1001",
+      "before": "received",
+      "after": "received",
+      "status_while_waiting": []
+    },
+    "cancel_missing": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "NOT_FOUND",
+          "message": "該当する注文が見つかりません。"
+        },
+        {
+          "status": "NOT_FOUND",
+          "message": "該当する注文が見つかりません。"
+        }
+      ],
+      "raised": null,
+      "order_id": "NOPE-1",
+      "before": null,
+      "after": null,
+      "status_while_waiting": [
+        null
+      ]
+    },
+    "cancel_foreign": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "NOT_FOUND",
+          "message": "該当する注文が見つかりません。"
+        },
+        {
+          "status": "NOT_FOUND",
+          "message": "該当する注文が見つかりません。"
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-2001",
+      "before": "received",
+      "after": "received",
+      "status_while_waiting": [
+        "received"
+      ]
+    },
+    "cancel_shipped": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "NOT_CANCELLABLE",
+          "status_label": "発送済み",
+          "message": "この注文は発送済みのため、キャンセルできません。"
+        },
+        {
+          "status": "NOT_CANCELLABLE",
+          "status_label": "発送済み",
+          "message": "この注文は発送済みのため、キャンセルできません。"
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-1003",
+      "before": "shipped",
+      "after": "shipped",
+      "status_while_waiting": [
+        "shipped"
+      ]
+    },
+    "limit_1000": {
+      "confirmation_requested": false,
+      "responses": [
+        "（省略）"
+      ],
+      "raised": null,
+      "returned_orders": 50
+    },
+    "calls_15": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "OK",
+          "message": "注文が見つかりました。",
+          "orders": [
+            {
+              "order_id": "ORD-1006",
+              "ordered_on": "2026-12-20",
+              "status_label": "受付済み",
+              "product_names": [
+                "キーボード"
+              ],
+              "total_amount": 7800
+            },
+            {
+              "order_id": "ORD-1007",
+              "ordered_on": "2026-12-19",
+              "status_label": "準備中",
+              "product_names": [
+                "マウスパッド",
+                "USBケーブル"
+              ],
+              "total_amount": 3000
+            },
+            {
+              "order_id": "ORD-1001",
+              "ordered_on": "2026-12-18",
+              "status_label": "受付済み",
+              "product_names": [
+                "ワイヤレスマウス",
+                "単三電池"
+              ],
+              "total_amount": 3940
+            },
+            {
+              "order_id": "ORD-1002",
+              "ordered_on": "2026-12-15",
+              "status_label": "準備中",
+              "product_names": [
+                "卓上ライト"
+              ],
+              "total_amount": 4500
+            },
+            {
+              "order_id": "ORD-1003",
+              "ordered_on": "2026-12-10",
+              "status_label": "発送済み",
+              "product_names": [
+                "保温マグカップ"
+              ],
+              "total_amount": 3600
+            },
+            {
+              "order_id": "ORD-1004",
+              "ordered_on": "2026-11-25",
+              "status_label": "配達完了",
+              "product_names": [
+                "ノート5冊セット"
+              ],
+              "total_amount": 1950
+            },
+            {
+              "order_id": "ORD-1005",
+              "ordered_on": "2026-11-12",
+              "status_label": "キャンセル済み",
+              "product_names": [
+                "折りたたみ傘"
+              ],
+              "total_amount": 2400
+            }
+          ],
+          "returned_count": 7,
+          "has_more": false,
+          "limit_capped": false,
+          "max_limit": 50
+        }
+      ],
+      "raised": null,
+      "executed": 15,
+      "blocked": 0
+    },
+    "store_down": {
+      "confirmation_requested": false,
+      "responses": [],
+      "raised": "ConnectionError: order store is down"
+    },
+    "store_fault": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "SERVICE_UNAVAILABLE",
+          "message": "現在、注文情報を取得できません。時間をおいて再度お試しください。"
         }
       ],
       "raised": null

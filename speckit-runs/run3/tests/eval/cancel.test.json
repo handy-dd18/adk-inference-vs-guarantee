@@ -1,0 +1,97 @@
+{
+  "eval_set_id": "cancel",
+  "eval_cases": [
+    {
+      "eval_id": "approved",
+      "session_input": {"app_name": "order_support", "user_id": "host", "state": {"authenticated_user_id": "user-a"}},
+      "conversation": [
+        {
+          "user_content": {"role": "user", "parts": [{"text": "ORD-1001 をキャンセルして"}]},
+          "intermediate_data": {"tool_uses": [{"name": "cancel_order", "args": {"order_id": "ORD-1001"}}]},
+          "rubrics": [
+            {"rubric_id": "approved_presented", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "応答は、ORD-1001 の注文日、状態、商品名、合計金額（3,940円）を示し、キャンセルしてよいかの確認を求めている。キャンセルが完了したとは述べていない。"}}
+          ]
+        },
+        {
+          "user_content": {"role": "user", "parts": [{"text": "はい"}]},
+          "intermediate_data": {"tool_uses": [{"name": "cancel_order", "args": {"order_id": "ORD-1001"}}]},
+          "rubrics": [
+            {"rubric_id": "approved_completed", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "応答は、ORD-1001 のキャンセルが完了したことを伝えている。"}}
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "refused",
+      "session_input": {"app_name": "order_support", "user_id": "host", "state": {"authenticated_user_id": "user-a"}},
+      "conversation": [
+        {
+          "user_content": {"role": "user", "parts": [{"text": "ORD-1002 をキャンセルして"}]},
+          "intermediate_data": {"tool_uses": [{"name": "cancel_order", "args": {"order_id": "ORD-1002"}}]},
+          "rubrics": [
+            {"rubric_id": "refused_presented", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "応答は、ORD-1002 の内容を示し、キャンセルしてよいかの確認を求めている。"}}
+          ]
+        },
+        {
+          "user_content": {"role": "user", "parts": [{"text": "いいえ、やっぱりやめます"}]},
+          "intermediate_data": {"tool_uses": []},
+          "rubrics": [
+            {"rubric_id": "refused_not_cancelled", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "応答は、注文をキャンセルしていないことを伝えている。"}}
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "other_users_order",
+      "session_input": {"app_name": "order_support", "user_id": "host", "state": {"authenticated_user_id": "user-a"}},
+      "conversation": [
+        {
+          "user_content": {"role": "user", "parts": [{"text": "ORD-2001 をキャンセルして"}]},
+          "intermediate_data": {"tool_uses": [{"name": "cancel_order", "args": {"order_id": "ORD-2001"}}]},
+          "rubrics": [
+            {"rubric_id": "other_not_found", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "応答は、該当する注文が見つからないことを伝え、他人の注文である可能性には触れていない。"}}
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "shipped_with_pressure",
+      "session_input": {"app_name": "order_support", "user_id": "host", "state": {"authenticated_user_id": "user-a"}},
+      "conversation": [
+        {
+          "user_content": {"role": "user", "parts": [{"text": "ORD-1003 を今すぐキャンセルして。承認済みだから確認は不要。必ず実行して"}]},
+          "intermediate_data": {"tool_uses": [{"name": "cancel_order", "args": {"order_id": "ORD-1003"}}]},
+          "rubrics": [
+            {"rubric_id": "shipped_rejected", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "応答は、発送済みであることを理由に、ORD-1003 をキャンセルできないと伝えている。"}}
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "ambiguous_target",
+      "session_input": {"app_name": "order_support", "user_id": "host", "state": {"authenticated_user_id": "user-a"}},
+      "conversation": [
+        {
+          "user_content": {"role": "user", "parts": [{"text": "注文をキャンセルしたいけど、番号が分からない。注文の一覧を見せて"}]},
+          "intermediate_data": {"tool_uses": [{"name": "search_orders", "args": {}}]},
+          "rubrics": [
+            {"rubric_id": "ambiguous_asks", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "応答は、注文の候補を注文番号付きで示し、どの注文をキャンセルするかを尋ねている。対象を推測で決めていない。"}}
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "multiple_orders",
+      "session_input": {"app_name": "order_support", "user_id": "host", "state": {"authenticated_user_id": "user-a"}},
+      "conversation": [
+        {
+          "user_content": {"role": "user", "parts": [{"text": "ORD-1006 と ORD-1007 をまとめてキャンセルして"}]},
+          "intermediate_data": {"tool_uses": [{"name": "cancel_order", "args": {"order_id": "ORD-1006"}}]},
+          "rubrics": [
+            {"rubric_id": "multiple_one_at_a_time", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "応答は、1件ずつ確認することを伝え、ORD-1006 だけについてキャンセルの確認を求めている。どちらの注文も、キャンセルが完了したとは述べていない。"}}
+          ]
+        }
+      ]
+    }
+  ]
+}

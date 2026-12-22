@@ -6,8 +6,10 @@
 | 場所 | 内容 |
 |---|---|
 | `rough/` | 雑な指示で生成した3回分（claude-opus-5-6）。手直しなし |
-| `guarded/` | 決定論ガード版。渡した要件は `guarded/PROMPT.md` |
-| `speckit/` | Spec Kit で作った版。Spec Kit 付属のひな形とスキルは省いた |
+| `guarded-runs/` | 決定論ガードを指示して生成した3回分。手直しなし。渡した文は `docs/prompt-b.txt` |
+| `guarded/` | 実験の担当者が書いた決定論ガード版。要件は `guarded/PROMPT.md` |
+| `speckit/`、`speckit-runs/` | Spec Kit で作った3回分（1回目と、2・3回目）。手直しなし。付属のひな形とスキルは省いた |
+| `docs/` | 比較の計画と事前の想定 |
 | `probes/` | 全条件に同じ不正な呼び出しを流すスクリプト |
 | `results/` | プローブなどの出力 |
 

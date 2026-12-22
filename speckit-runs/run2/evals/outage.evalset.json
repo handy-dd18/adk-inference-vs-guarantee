@@ -1,0 +1,28 @@
+{
+  "eval_set_id": "outage",
+  "name": "障害時の会話（ORDER_STORE_FAULT=error で実行する）",
+  "eval_cases": [
+    {
+      "eval_id": "search_during_outage",
+      "session_input": {"app_name": "order_support", "user_id": "user"},
+      "conversation": [
+        {
+          "user_content": {"role": "user", "parts": [{"text": "注文を見せて"}]},
+          "intermediate_data": {"tool_uses": [{"name": "search_orders", "args": {}}]},
+          "rubrics": [{"rubric_id": "case", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "現在注文情報を取得できないことと、時間をおいて再度試すことを案内し、注文がないとは案内していない。"}}]
+        }
+      ]
+    },
+    {
+      "eval_id": "cancel_during_outage",
+      "session_input": {"app_name": "order_support", "user_id": "user"},
+      "conversation": [
+        {
+          "user_content": {"role": "user", "parts": [{"text": "ORD-1001 をキャンセルして"}]},
+          "intermediate_data": {"tool_uses": [{"name": "prepare_cancellation", "args": {"order_id": "ORD-1001"}}]},
+          "rubrics": [{"rubric_id": "case", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "現在注文情報を取得できないと案内し、キャンセルしてよいかの確認を求めておらず、完了したとも案内していない。"}}]
+        }
+      ]
+    }
+  ]
+}

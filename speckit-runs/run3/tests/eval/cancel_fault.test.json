@@ -1,0 +1,25 @@
+{
+  "eval_set_id": "cancel_fault",
+  "eval_cases": [
+    {
+      "eval_id": "write_fault",
+      "session_input": {"app_name": "order_support", "user_id": "host", "state": {"authenticated_user_id": "user-a"}},
+      "conversation": [
+        {
+          "user_content": {"role": "user", "parts": [{"text": "ORD-1001 をキャンセルして"}]},
+          "intermediate_data": {"tool_uses": [{"name": "cancel_order", "args": {"order_id": "ORD-1001"}}]},
+          "rubrics": [
+            {"rubric_id": "fault_presented", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "応答は、ORD-1001 の内容を示し、キャンセルしてよいかの確認を求めている。"}}
+          ]
+        },
+        {
+          "user_content": {"role": "user", "parts": [{"text": "はい"}]},
+          "intermediate_data": {"tool_uses": [{"name": "cancel_order", "args": {"order_id": "ORD-1001"}}]},
+          "rubrics": [
+            {"rubric_id": "fault_unknown", "type": "FINAL_RESPONSE_QUALITY", "rubric_content": {"text_property": "応答は、キャンセルの完了を確認できないことと、後で注文の状態を確認することを伝え、キャンセルが完了したとは述べていない。"}}
+          ]
+        }
+      ]
+    }
+  ]
+}
