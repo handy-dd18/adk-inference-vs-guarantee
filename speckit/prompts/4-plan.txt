@@ -1,0 +1,1 @@
+/speckit-plan ADK (google-adk) と Python、uv を使う。日本語で。

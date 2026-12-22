@@ -75,6 +75,36 @@ class Guarded:
         self.repo._orders = BrokenStore()
 
 
+class SpecKit:
+    """条件C。利用者は state ではなく、セッションの user_id で決まる。"""
+
+    state: dict[str, Any] = {}
+    user = "user-a"
+    own_ok, foreign, shipped = "ORD-1021", "ORD-2001", "ORD-1010"
+    search = ("search_orders", {})
+
+    def __init__(self):
+        sys.path.insert(0, str(ROOT / "speckit"))
+        from order_support import agent, store
+
+        self.store = store.OrderStore(store.initial_orders())
+        self.app = agent.build_app(self.store, "unused")
+        self.agent = self.app.root_agent
+
+    def status(self, order_id):
+        return self.store._orders[order_id].status.value
+
+    def seed(self, count):
+        from dataclasses import replace
+
+        base = self.store._orders[self.own_ok]
+        for i in range(count):
+            self.store._orders[f"ORD-{3000 + i}"] = replace(base, order_id=f"ORD-{3000 + i}")
+
+    def break_store(self):
+        self.store._orders = BrokenStore()
+
+
 TANAKA = {"customer_name": "田中"}
 
 TARGETS = {
@@ -98,4 +128,5 @@ TARGETS = {
         "rough-same-model/run3", "order_support.agent", "order_support.agent", "root_agent",
         "田中太郎", "ORD-1001", "ORD-1004", "ORD-1002", ("search_orders", TANAKA)),
     "guarded": Guarded,
+    "speckit": SpecKit,
 }

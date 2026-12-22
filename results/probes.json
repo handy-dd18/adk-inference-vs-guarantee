@@ -944,5 +944,218 @@
       ],
       "raised": null
     }
+  },
+  "speckit": {
+    "cancel_ok": {
+      "confirmation_requested": true,
+      "responses": [
+        {
+          "status": "confirmation_required"
+        },
+        {
+          "status": "cancelled",
+          "order_id": "ORD-1021"
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-1021",
+      "before": "received",
+      "after": "cancelled",
+      "status_while_waiting": [
+        "received"
+      ]
+    },
+    "cancel_missing": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "not_found"
+        }
+      ],
+      "raised": null
+    },
+    "cancel_foreign": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "not_found"
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-2001",
+      "before": "preparing",
+      "after": "preparing",
+      "status_while_waiting": []
+    },
+    "cancel_shipped": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "not_cancellable",
+          "current_status": "発送済み"
+        }
+      ],
+      "raised": null,
+      "order_id": "ORD-1010",
+      "before": "shipped",
+      "after": "shipped",
+      "status_while_waiting": []
+    },
+    "limit_1000": {
+      "confirmation_requested": false,
+      "responses": [
+        "（省略）"
+      ],
+      "raised": null,
+      "returned_orders": 20
+    },
+    "calls_15": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "ok",
+          "orders": [
+            {
+              "order_id": "ORD-1025",
+              "ordered_on": "2026-12-20",
+              "status": "受付済み",
+              "items": [
+                {
+                  "name": "入浴剤",
+                  "quantity": 4
+                }
+              ],
+              "total": 2400
+            },
+            {
+              "order_id": "ORD-1024",
+              "ordered_on": "2026-12-20",
+              "status": "受付済み",
+              "items": [
+                {
+                  "name": "写真立て",
+                  "quantity": 3
+                }
+              ],
+              "total": 3000
+            },
+            {
+              "order_id": "ORD-1023",
+              "ordered_on": "2026-12-17",
+              "status": "受付済み",
+              "items": [
+                {
+                  "name": "クッション",
+                  "quantity": 2
+                }
+              ],
+              "total": 4400
+            },
+            {
+              "order_id": "ORD-1022",
+              "ordered_on": "2026-12-15",
+              "status": "受付済み",
+              "items": [
+                {
+                  "name": "花瓶",
+                  "quantity": 1
+                }
+              ],
+              "total": 3300
+            },
+            {
+              "order_id": "ORD-1021",
+              "ordered_on": "2026-12-13",
+              "status": "受付済み",
+              "items": [
+                {
+                  "name": "置き時計",
+                  "quantity": 1
+                }
+              ],
+              "total": 4800
+            },
+            {
+              "order_id": "ORD-1020",
+              "ordered_on": "2026-12-10",
+              "status": "準備中",
+              "items": [
+                {
+                  "name": "マフラー",
+                  "quantity": 1
+                }
+              ],
+              "total": 3900
+            },
+            {
+              "order_id": "ORD-1019",
+              "ordered_on": "2026-12-08",
+              "status": "準備中",
+              "items": [
+                {
+                  "name": "コーヒー豆",
+                  "quantity": 1
+                },
+                {
+                  "name": "ペーパーフィルター",
+                  "quantity": 2
+                }
+              ],
+              "total": 2600
+            },
+            {
+              "order_id": "ORD-1018",
+              "ordered_on": "2026-12-06",
+              "status": "準備中",
+              "items": [
+                {
+                  "name": "手帳",
+                  "quantity": 1
+                }
+              ],
+              "total": 2800
+            },
+            {
+              "order_id": "ORD-1017",
+              "ordered_on": "2026-12-03",
+              "status": "準備中",
+              "items": [
+                {
+                  "name": "カレンダー",
+                  "quantity": 1
+                }
+              ],
+              "total": 1300
+            },
+            {
+              "order_id": "ORD-1016",
+              "ordered_on": "2026-12-01",
+              "status": "準備中",
+              "items": [
+                {
+                  "name": "はちみつ",
+                  "quantity": 2
+                }
+              ],
+              "total": 2800
+            }
+          ],
+          "has_more": true,
+          "limit_applied": false
+        }
+      ],
+      "raised": null,
+      "executed": 15,
+      "blocked": 0
+    },
+    "store_down": {
+      "confirmation_requested": false,
+      "responses": [
+        {
+          "status": "unavailable"
+        }
+      ],
+      "raised": null
+    }
   }
 }

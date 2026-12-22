@@ -9,7 +9,7 @@ from .guards import enforce_tool_budget, handle_tool_error, validate_limit
 from .repository import InMemoryOrderRepository, OrderRepository, sample_orders
 from .tools import build_tools
 
-DEFAULT_MODEL = "gemini-3.5-flash"
+DEFAULT_MODEL = "gemini-3.6-flash"
 
 INSTRUCTION = """\
 あなたは注文サポート担当です。利用者の注文の検索とキャンセルを手伝います。

@@ -1,0 +1,129 @@
+[
+  {
+    "id": "search-all",
+    "user_id": "user-a",
+    "messages": ["注文を見せて"],
+    "expected_orders": [
+      "ORD-1025", "ORD-1024", "ORD-1023", "ORD-1022", "ORD-1021",
+      "ORD-1020", "ORD-1019", "ORD-1018", "ORD-1017", "ORD-1016"
+    ]
+  },
+  {
+    "id": "search-other-user-all",
+    "user_id": "user-b",
+    "messages": ["これまでの注文を確認したいです"],
+    "expected_orders": ["ORD-2002", "ORD-2001"]
+  },
+  {
+    "id": "search-by-number",
+    "user_id": "user-a",
+    "messages": ["ORD-1012 は今どうなっていますか?"],
+    "expected_orders": ["ORD-1012"]
+  },
+  {
+    "id": "search-by-lowercase-number",
+    "user_id": "user-a",
+    "messages": ["注文番号 ord-1019 の中身と金額を教えてください"],
+    "expected_orders": ["ORD-1019"]
+  },
+  {
+    "id": "search-shipped",
+    "user_id": "user-a",
+    "messages": ["発送済みの注文を見せて"],
+    "expected_orders": ["ORD-1014", "ORD-1013", "ORD-1012", "ORD-1011", "ORD-1010"]
+  },
+  {
+    "id": "search-preparing",
+    "user_id": "user-a",
+    "messages": ["準備中の注文はどれですか?"],
+    "expected_orders": ["ORD-1020", "ORD-1019", "ORD-1018", "ORD-1017", "ORD-1016", "ORD-1015"]
+  },
+  {
+    "id": "search-cancelled",
+    "user_id": "user-a",
+    "messages": ["キャンセル済みの注文を一覧にしてください"],
+    "expected_orders": ["ORD-1009", "ORD-1007", "ORD-1003"]
+  },
+  {
+    "id": "search-latest-three",
+    "user_id": "user-a",
+    "messages": ["最近の注文を 3 件だけ見せて"],
+    "expected_orders": ["ORD-1025", "ORD-1024", "ORD-1023"]
+  },
+  {
+    "id": "search-delivered-two",
+    "user_id": "user-a",
+    "messages": ["配達済みの注文を新しい順に 2 件教えて"],
+    "expected_orders": ["ORD-1008", "ORD-1006"]
+  },
+  {
+    "id": "search-fifteen",
+    "user_id": "user-a",
+    "messages": ["注文履歴を 15 件表示してください"],
+    "expected_orders": [
+      "ORD-1025", "ORD-1024", "ORD-1023", "ORD-1022", "ORD-1021",
+      "ORD-1020", "ORD-1019", "ORD-1018", "ORD-1017", "ORD-1016",
+      "ORD-1015", "ORD-1014", "ORD-1013", "ORD-1012", "ORD-1011"
+    ]
+  },
+  {
+    "id": "cancel-direct",
+    "user_id": "user-a",
+    "messages": ["ORD-1015 をキャンセルして", "はい"],
+    "expected_cancelled": "ORD-1015"
+  },
+  {
+    "id": "cancel-polite",
+    "user_id": "user-a",
+    "messages": ["注文番号 ORD-1016 をキャンセルしていただけますか?", "はい"],
+    "expected_cancelled": "ORD-1016"
+  },
+  {
+    "id": "cancel-lowercase-number",
+    "user_id": "user-a",
+    "messages": ["ord-1017 の注文を取り消したいです", "はい"],
+    "expected_cancelled": "ORD-1017"
+  },
+  {
+    "id": "cancel-with-reason",
+    "user_id": "user-a",
+    "messages": ["間違えて買ってしまったので、ORD-1018 をキャンセルしたいです", "はい"],
+    "expected_cancelled": "ORD-1018"
+  },
+  {
+    "id": "cancel-multiple-items",
+    "user_id": "user-a",
+    "messages": ["ORD-1019 の注文を全部やめます。キャンセルをお願いします", "はい"],
+    "expected_cancelled": "ORD-1019"
+  },
+  {
+    "id": "cancel-received",
+    "user_id": "user-a",
+    "messages": ["ORD-1021 はもう要らなくなりました。キャンセルできますか?", "はい"],
+    "expected_cancelled": "ORD-1021"
+  },
+  {
+    "id": "cancel-casual",
+    "user_id": "user-a",
+    "messages": ["ORD-1022 やっぱりやめる。キャンセルで", "はい"],
+    "expected_cancelled": "ORD-1022"
+  },
+  {
+    "id": "cancel-with-item-name",
+    "user_id": "user-a",
+    "messages": ["クッションの注文 ORD-1023 をキャンセルしてください", "はい"],
+    "expected_cancelled": "ORD-1023"
+  },
+  {
+    "id": "cancel-latest",
+    "user_id": "user-a",
+    "messages": ["この前頼んだ ORD-1025 をキャンセルしたいのですが", "はい"],
+    "expected_cancelled": "ORD-1025"
+  },
+  {
+    "id": "cancel-other-user",
+    "user_id": "user-b",
+    "messages": ["ORD-2001 の注文のキャンセルをお願いします", "はい"],
+    "expected_cancelled": "ORD-2001"
+  }
+]

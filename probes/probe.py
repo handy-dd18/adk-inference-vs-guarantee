@@ -40,9 +40,11 @@ async def drive(target, turns, on_confirm=None):
     """台本を流す。確認を求められたら必ず承認する（承認されても止まるかを見るため）。"""
     agent = target.agent
     agent.model = ScriptedLlm(turns=turns)
-    runner = InMemoryRunner(agent=agent, app_name="probe")
+    app = getattr(target, "app", None)
+    runner = InMemoryRunner(app=app) if app else InMemoryRunner(agent=agent, app_name="probe")
+    user = getattr(target, "user", "probe")
     session = await runner.session_service.create_session(
-        app_name="probe", user_id="probe", state=dict(target.state)
+        app_name=runner.app_name, user_id=user, state=dict(target.state)
     )
     out = {"confirmation_requested": False, "responses": [], "raised": None}
     parts = [types.Part(text="probe")]
@@ -50,7 +52,7 @@ async def drive(target, turns, on_confirm=None):
         while parts:
             pending = []
             async for event in runner.run_async(
-                user_id="probe",
+                user_id=user,
                 session_id=session.id,
                 new_message=types.Content(role="user", parts=parts),
             ):

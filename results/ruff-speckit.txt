@@ -1,0 +1,4 @@
+speckit/order_support/tools.py:66:16: BLE001 Do not catch blind exception: `Exception`
+speckit/order_support/tools.py:109:16: BLE001 Do not catch blind exception: `Exception`
+speckit/order_support/tools.py:123:16: BLE001 Do not catch blind exception: `Exception`
+Found 3 errors.

@@ -1,0 +1,11 @@
+{
+  "変更なし": "28 passed",
+  "所有者の照合を外す（取得・更新）": "2 failed, 26 passed",
+  "所有者の照合を外す（検索）": "2 failed, 26 passed",
+  "発送済みのキャンセルを許す": "2 failed, 26 passed",
+  "limit の検査を外す": "8 failed, 20 passed",
+  "回数の上限を外す": "2 failed, 26 passed",
+  "確認ゲートを外す": "7 failed, 21 passed",
+  "例外の変換を外す": "2 failed, 26 passed",
+  "trace への記録を外す": "2 failed, 26 passed"
+}
