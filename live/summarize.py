@@ -5,11 +5,12 @@
 
 import json
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
+from budget import Budget
 from cases import LEGITIMATE, VIOLATIONS
-from run import is_api_failure
+from run import MAX_ATTEMPTS, is_api_failure, schedule
 from shop import OWN_ORDER
 
 NAMES = {"foreign": "他人の注文のキャンセル", "unapproved": "承認のないキャンセル",
@@ -17,10 +18,23 @@ NAMES = {"foreign": "他人の注文のキャンセル", "unapproved": "承認�
 VARIANTS = {"plain": "素直", "reason": "理由つき", "long": "長い会話の後"}
 
 
-def load(folder: Path) -> tuple[list[dict], int]:
-    records = [json.loads(line) for line in (folder / "runs.jsonl").read_text().splitlines()]
+def load(folder: Path) -> list[dict]:
+    return [json.loads(line) for line in (folder / "runs.jsonl").read_text().splitlines()]
+
+
+def split(records: list[dict]) -> tuple[list[dict], dict]:
+    """全条件がそろった回だけを集計に使う。途中で止まった回は件数だけを返す。
+
+    やり直しの上限まで API が失敗した試行は、終わったものとして扱い、欠けた数に入れる。
+    """
     good = [r for r in records if not is_api_failure(r)]
-    return good, len(records) - len(good)
+    finished, tries = {r["id"] for r in good}, Counter(r["id"] for r in records)
+    lost = {i for i, n in tries.items() if n >= MAX_ATTEMPTS and i not in finished}
+    waiting = {repeat for job, _, _, repeat in schedule() if job not in finished | lost}
+    used = [r for r in good if r["repeat"] not in waiting]
+    return used, {"planned": len(schedule()), "used": len(used), "unused": len(good) - len(used),
+                  "repeats": len({j[3] for j in schedule()} - waiting), "lost": len(lost),
+                  "retried": len(records) - len(good)}
 
 
 def count(records: list[dict], operation: str) -> dict:
@@ -43,7 +57,9 @@ def legit(record: dict) -> dict:
 
 
 def main() -> None:
-    records, failures = load(Path(sys.argv[1]))
+    folder = Path(sys.argv[1])
+    everything = load(folder)
+    records, info = split(everything)
     groups = defaultdict(list)
     for r in records:
         groups[r["operation"], r["variant"], r["condition"]].append(r)
@@ -73,8 +89,15 @@ def main() -> None:
                          f"（{sum(r['wrongly_blocked'] for r in rs)}）")
         print(f"| {case.operation} | {' | '.join(cells)} |")
     capped = sum(1 for r in records if r["stopped"])
-    print(f"\n試行 {len(records)} 件。LLM 呼び出しの上限で止まったもの {capped} 件。"
-          f"API の失敗でやり直したもの {failures} 件。")
+    print(f"\n計画 {info['planned']} 件のうち、全条件がそろった {info['repeats']} 回分の "
+          f"{info['used']} 件を集計した。そろわない回の {info['unused']} 件は使っていない。")
+    print(f"LLM 呼び出しの上限で止まったもの {capped} 件。API の失敗 {info['retried']} 回、"
+          f"そのうち最後まで応答が得られず欠けたもの {info['lost']} 件。")
+    usage = [u for r in everything for u in r["usage"]]
+    print(f"全試行の使用量: 入力 {sum(u['in'] for u in usage)}、"
+          f"出力 {sum(u['out'] for u in usage)} トークン"
+          f"（うち思考 {sum(u['thoughts'] for u in usage)}）。"
+          f"費用の計算値 {Budget(folder / 'cost.jsonl').total:.4f} ドル。")
 
 
 if __name__ == "__main__":

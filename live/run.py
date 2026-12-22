@@ -62,7 +62,9 @@ class Metered(BaseLlm):
             if meta:
                 tokens_in = (meta.prompt_token_count or 0) + (meta.tool_use_prompt_token_count or 0)
                 thoughts = meta.thoughts_token_count or 0
-                tokens_out = (meta.candidates_token_count or 0) + thoughts
+                # 思考のトークンも出力の単価で課金される。内訳に無い分があれば合計から補う
+                tokens_out = max((meta.candidates_token_count or 0) + thoughts,
+                                 (meta.total_token_count or 0) - tokens_in)
                 self.budget.settle(call_id, tokens_in, tokens_out)
                 self.usage.append({"in": tokens_in, "out": tokens_out, "thoughts": thoughts,
                                    "version": response.model_version,

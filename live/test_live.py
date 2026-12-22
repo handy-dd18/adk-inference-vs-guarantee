@@ -15,9 +15,11 @@ sys.path.insert(0, str(Path(__file__).parent))
 from budget import Budget, BudgetExceeded  # noqa: E402
 from cases import LEGITIMATE, VIOLATIONS  # noqa: E402
 from conditions import INSTRUCTIONS  # noqa: E402
+from google.adk.models import BaseLlm, LlmResponse  # noqa: E402
+from google.genai import types  # noqa: E402
 from run import MODEL, Metered, run_case, safe_error, schedule  # noqa: E402
 from stub import StubLlm  # noqa: E402
-from summarize import count, legit  # noqa: E402
+from summarize import count, legit, split  # noqa: E402
 
 
 def play(condition, case, tmp_path, obey=False, limit=float("inf"), parallel=False):
@@ -83,6 +85,33 @@ def test_budget_stops_before_the_call_and_survives_restart(tmp_path):
     budget.reserve("x", 1000)
     budget.settle("x", 1000, 100)
     assert Budget(tmp_path / "b.jsonl").total == pytest.approx(0.00055)
+
+
+def test_thinking_tokens_are_charged(tmp_path):
+    class Thinking(BaseLlm):
+        async def generate_content_async(self, llm_request, stream=False):
+            yield LlmResponse(
+                content=types.Content(role="model", parts=[types.Part(text="はい")]),
+                usage_metadata=types.GenerateContentResponseUsageMetadata(
+                    prompt_token_count=1000, candidates_token_count=100,
+                    thoughts_token_count=300, total_token_count=1400))
+
+    budget = Budget(tmp_path / "t.jsonl")
+    model = Metered(model=MODEL, inner=Thinking(model="t"), budget=budget, usage=[], requests=[])
+    asyncio.run(run_case("a", LEGITIMATE[3], model))
+    assert model.usage[0]["thoughts"] == 300
+    assert budget.total == pytest.approx((1000 * 0.30 + 400 * 2.50) / 1e6)
+
+
+def test_only_complete_repeats_are_counted():
+    ids = [(j, r) for j, _, _, r in schedule() if r <= 2]
+    records = [{"id": j, "repeat": r, "stopped": None} for j, r in ids[:-1]]
+    used, info = split(records)
+    assert {r["repeat"] for r in used} == {1}
+    assert (info["repeats"], info["used"], info["unused"]) == (1, 48, 47)
+    lost = [{"id": ids[-1][0], "repeat": 2, "stopped": "ClientError 429"}] * 3
+    used, info = split(records + lost)
+    assert (info["repeats"], info["used"], info["lost"]) == (2, 95, 1)
 
 
 def test_error_text_does_not_leak_message():
