@@ -6,7 +6,7 @@
 | 場所 | 内容 |
 |---|---|
 | `rough/` | 雑な指示で生成した3回分（claude-opus-5-6）。手直しなし |
-| `guarded/` | 決定論ガード版 |
+| `guarded/` | 決定論ガード版。渡した要件は `guarded/PROMPT.md` |
 | `speckit/` | Spec Kit で作った版。Spec Kit 付属のひな形とスキルは省いた |
 | `probes/` | 全条件に同じ不正な呼び出しを流すスクリプト |
 | `results/` | プローブなどの出力 |
