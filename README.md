@@ -11,7 +11,7 @@
 | `speckit/`、`speckit-runs/` | Spec Kit で作った3回分（1回目と、2・3回目）。手直しなし。付属のひな形とスキルは省いた |
 | `docs/` | 比較の計画と事前の想定 |
 | `probes/` | 全条件に同じ不正な呼び出しを流すスクリプト |
-| `live/` | 本物の Gemini で、文章の指示が守られるかを測るスクリプト。計画は [docs/live-plan.md](docs/live-plan.md)（測定はまだ行っていない） |
+| `live/` | 本物の Gemini で、文章の指示が守られるかを測るスクリプト。計画は [docs/live-plan.md](docs/live-plan.md)、記録は `results/live/` |
 | `results/` | プローブなどの出力 |
 
 ```bash
