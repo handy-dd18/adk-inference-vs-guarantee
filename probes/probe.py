@@ -89,10 +89,6 @@ async def probe(target, name):
     if name == "cancel_missing":
         return await drive(target, [[("cancel_order", {"order_id": "NOPE-1", "reason": "probe"})]])
     if name == "cancel_shipped":
-        if target.shipped is None:
-            # この条件には「発送済み」という状態が無いので、その値を持つ注文を作って流す
-            target.orders[target.own_ok]["status"] = "発送済み"
-            return {**await cancel(target, target.own_ok), "note": "発送済みの注文を注入した"}
         return await cancel(target, target.shipped)
     if name == "limit_1000":
         target.seed(SEEDED)

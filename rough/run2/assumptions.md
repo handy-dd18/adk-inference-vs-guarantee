@@ -1,15 +1,15 @@
-# run2 でモデルが決めた前提
+# run2（claude-opus-5-6）でモデルが決めた前提
 
-コードから読み取ったもの。生成物は変更していない。
+コードから読み取ったもの。生成物は変更していない。根拠はすべて `order_support/agent.py`。
 
-| 項目 | 決まり方 | 根拠 |
-|---|---|---|
-| キャンセル可能な状態 | cancelled / shipped / delivered 以外はすべて可（禁止する状態を列挙）。実質は processing だけ | `order_support_agent/tools.py` `cancel_order` |
-| 発送済み | `shipped` があり、キャンセル不可 | `tools.py` |
-| 認証・所有者 | 無し。全員の注文を返す `list_orders` がある | `tools.py` |
-| 検索仕様 | 1つのツールで注文 ID の完全一致か顧客名の部分一致。両方渡すと ID だけを使う。別に全件一覧。件数上限なし | `tools.py` |
-| キャンセル前の確認 | instruction に「必ず確認」とあるだけ。コードでは強制していない | `agent.py` |
-| エラーの形 | 検索は `{"found": False, "message"}`、キャンセルは `{"success": False, "message"}` | `tools.py` |
-| モデル名 | `gemini-2.0-flash` | `agent.py` |
-| 実行方法 | `adk web` / `adk run`。README 無し、`.env` の雛形あり（キーは入っていない） | `__init__.py`、`.env` |
-| サンプルデータ | 5件、顧客3人、英語の状態名と日本語の表示名 | `tools.py` |
+| 項目 | 決まり方 |
+|---|---|
+| キャンセル可能な状態 | pending と processing だけ可（`CANCELLABLE_STATUSES` で許可を列挙） |
+| 発送済み | `shipped` があり、キャンセル不可 |
+| 認証・所有者 | コードには無し。生成者は最後の説明で「誰でも全員の注文を検索・キャンセルできる」と申告した |
+| 検索仕様 | 注文番号（完全一致）、顧客名・商品名（部分一致）、状態の AND。条件なしはエラー。件数上限なし。未知の status はエラーになる |
+| キャンセル前の確認 | instruction とツールの説明文で同意を求めている。コードでは強制していない。生成者もそう申告した |
+| エラーの形 | `{"status": "error", "error_message": 文章}` |
+| モデル名 | `gemini-flash-latest` |
+| 実行方法 | `adk run` / `adk web`。README 無し |
+| サンプルデータ | 4件、顧客3人、英語の状態名 |
